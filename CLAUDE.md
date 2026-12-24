@@ -21,5 +21,5 @@ The idea is decided: Board Padho, repaired. Read PLAN.md first. Do not re-pitch 
 
 - Keep the on-screen notice that no Kannada reader has checked the words until one has.
 - The Sarvam key stays on the server. Never print, commit or paste it.
-- Commit every hour with real work. No Claude co-author line in commits. Push only when the user asks.
+- Commit every three hours with real work, in small commits, so each one can be posted. Make at least one commit each build day. No Claude co-author line in commits. Push only when the user asks.
 - The user does these, not the agents: the "before" clip, the Discord message, approving posts and publishing, and the final submit on 29 December.
