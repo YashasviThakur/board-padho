@@ -18,7 +18,6 @@ mkdirSync(outDir, { recursive: true });
 const lessons = [
   ["lesson1-bakery.jpg", "ಬೇಕರಿ"],
   ["lesson2-coffee.jpg", "ಕಾಫಿ"],
-  ["lesson3-tea.jpg", "ಟೀ"],
   ["lesson4-hotel.jpg", "ಹೋಟೆಲ್"],
   ["lesson5-medicals.jpg", "ಮೆಡಿಕಲ್ಸ್"],
   ["lesson6-bengaluru.jpg", "ಬೆಂಗಳೂರು"],
