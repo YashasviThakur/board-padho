@@ -58,9 +58,10 @@
     }
   ];
 
-  // A Saaras check: record 4 seconds, send to /api/hear, compare with the word.
-  async function sayWord(L, button, out) {
-    const norm = (s) => s.normalize("NFC").replace(/[।?\s]/g, "");
+  const norm = (s) => s.normalize("NFC").replace(/[।?\s]/g, "");
+
+  // A Saaras check: record 4 seconds, send to /api/hear, then judge the transcript.
+  async function sayWord(button, out, judge) {
     button.disabled = true;
     out.textContent = "Listening for 4 seconds...";
     try {
@@ -78,8 +79,7 @@
       const res = await fetch("/api/hear", { method: "POST", headers: { "Content-Type": blob.type }, body: blob });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
-      const same = norm(data.transcript) === norm(L.word);
-      out.textContent = "Heard: " + data.transcript + (same ? "   Match." : "   Not the word. Try again.");
+      out.textContent = judge(data.transcript);
     } catch (e) {
       out.textContent = "Could not check: " + e.message;
     } finally {
@@ -140,7 +140,7 @@
     const sayOut = document.createElement("div");
     sayOut.className = "hint";
     sayOut.setAttribute("aria-live", "polite");
-    say.addEventListener("click", () => sayWord(L, say, sayOut));
+    say.addEventListener("click", () => sayWord(say, sayOut, (t) => "Heard: " + t + (norm(t) === norm(L.word) ? "   Match." : "   Not the word. Try again.")));
     card.appendChild(say);
     card.appendChild(sayOut);
 
@@ -151,6 +151,28 @@
 
     root.appendChild(card);
   }
+
+  // The last step: a word no lesson has taught. Saaras prints what it heard; the meaning comes after.
+  const U = { img: "photos/crops/unseen-word.jpg", meaning: "military" };
+  const unseen = document.createElement("section");
+  unseen.className = "lesson";
+  const uh = document.createElement("p");
+  uh.textContent = "Last one: you have not been taught this word.";
+  unseen.appendChild(uh);
+  const uimg = document.createElement("img");
+  uimg.src = U.img;
+  uimg.alt = "Sign photo: the word to read aloud";
+  unseen.appendChild(uimg);
+  const ubtn = document.createElement("button");
+  ubtn.type = "button";
+  ubtn.textContent = "Say it aloud";
+  const uout = document.createElement("div");
+  uout.className = "hint";
+  uout.setAttribute("aria-live", "polite");
+  ubtn.addEventListener("click", () => sayWord(ubtn, uout, (t) => "Saaras heard: " + t + "   It means: " + U.meaning + "."));
+  unseen.appendChild(ubtn);
+  unseen.appendChild(uout);
+  root.appendChild(unseen);
 </script>
 </body>
 </html>
