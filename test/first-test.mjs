@@ -25,8 +25,8 @@ const lessons = [
 ];
 const unseen = "ಮಿಲಿಟರಿ";
 
-// Compare without the danda, question marks and spaces, as the day-1 notes say.
-const norm = (s) => s.replace(/[।?\s]/g, "");
+// Compare in Unicode NFC, without the danda, question marks and spaces, as the day-1 notes say.
+const norm = (s) => s.normalize("NFC").replace(/[।?\s]/g, "");
 
 // Every string value in the results JSON, joined.
 function allText(v) {
@@ -39,10 +39,12 @@ function allText(v) {
 let found = 0;
 for (const [file, word] of lessons) {
   const results = await readBoard(readFileSync(join(cropDir, file)), file);
-  const text = norm(allText(results));
-  const ok = text.includes(norm(word));
+  const raw = allText(results);
+  writeFileSync(join(outDir, `ocr-${file}.txt`), raw);
+  const ok = norm(raw).includes(norm(word));
   if (ok) found++;
-  console.log(`${ok ? "PASS" : "MISS"}  ${file}  expected ${word}`);
+  const got = raw.replace(/\s+/g, " ").slice(0, 120);
+  console.log(`${ok ? "PASS" : "MISS"}  ${file}  expected ${word}${ok ? "" : `  got: ${got}`}`);
 }
 console.log(`Document AI: ${found} of 6 words found. Pass mark is 5.`);
 
