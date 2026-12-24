@@ -29,6 +29,7 @@
 <footer>
   <p>Photos (Wikimedia Commons):
     <a href="https://commons.wikimedia.org/wiki/File:Sri_Krishna_Bakery_in_Mysuru,_July_2013.jpg">Sri Krishna Bakery, Mysuru</a> by Sunnya343, CC BY-SA 4.0;
+    <a href="https://commons.wikimedia.org/wiki/File:Signboard_of_a_coffee_shop_in_Coorg,_Karnataka.jpg">Coffee shop sign, Coorg</a> by psubhashish, CC BY-SA 3.0;
     <a href="https://commons.wikimedia.org/wiki/File:Bangalore_pharmacy.jpg">Bangalore pharmacy</a> by JzG, CC BY-SA 4.0;
     <a href="https://commons.wikimedia.org/wiki/File:Multilingual_sign_in_Bangalore.jpg">Multilingual sign in Bangalore</a> by Matthew Logelin, CC BY 2.0;
     <a href="https://commons.wikimedia.org/wiki/File:Bengaluru,_sign_to_the_city.jpg">Bengaluru, sign to the city</a> by Frederick Noronha, CC BY-SA 2.0.
@@ -46,19 +47,25 @@
       note: "ೇ is a sign that gives the letter before it a long e sound."
     },
     {
-      n: 4, word: "ಹೋಟೆಲ್", meaning: "hotel",
+      n: 2, word: "ಕಾಫಿ", meaning: "coffee",
+      img: "photos/crops/lesson2-coffee.jpg", audio: "audio/lesson2.wav",
+      letters: [["ಕ", "क", "ka"], ["ಾ", "ा", "ā (sign)", true], ["ಫ", "फ", "pha"], ["ಿ", "ि", "i (sign)", true]],
+      note: "ಾ is a sign that gives the letter before it a long a sound."
+    },
+    {
+      n: 3, word: "ಹೋಟೆಲ್", meaning: "hotel",
       img: "photos/crops/lesson4-hotel.jpg", audio: "audio/lesson4.wav",
       letters: [["ಹ", "ह", "ha"], ["ೋ", "ो", "ō (sign)", true], ["ಟ", "ट", "ṭa"], ["ೆ", "ॅ", "e (sign)", true], ["ಲ", "ल", "la"], ["್", "्", "no vowel", true]],
       note: "ೋ is a sign that gives the letter before it a long o sound. The ್ at the end means no vowel after the ಲ."
     },
     {
-      n: 5, word: "ಮೆಡಿಕಲ್ಸ್", meaning: "medicals (a medical shop)",
+      n: 4, word: "ಮೆಡಿಕಲ್ಸ್", meaning: "medicals (a medical shop)",
       img: "photos/crops/lesson5-medicals.jpg", audio: "audio/lesson5.wav",
       letters: [["ಮ", "म", "ma"], ["ೆ", "ॅ", "e (sign)", true], ["ಡ", "ड", "ḍa"], ["ಿ", "ि", "i (sign)", true], ["ಕ", "क", "ka"], ["ಲ", "ल", "la"], ["್", "्", "no vowel", true], ["ಸ", "स", "sa"], ["್", "्", "no vowel", true]],
       note: "The ಸ at the end is written small, underneath the ಲ."
     },
     {
-      n: 6, word: "ಬೆಂಗಳೂರು", meaning: "Bengaluru",
+      n: 5, word: "ಬೆಂಗಳೂರು", meaning: "Bengaluru",
       img: "photos/crops/lesson6-bengaluru.jpg", audio: "audio/lesson6.wav",
       letters: [["ಬ", "ब", "ba"], ["ೆ", "ॅ", "e (sign)", true], ["ಂ", "ं", "ṅ (nasal dot)", true], ["ಗ", "ग", "ga"], ["ಳ", "ळ", "ḷa"], ["ೂ", "ू", "ū (sign)", true], ["ರ", "र", "ra"], ["ು", "ु", "u (sign)", true]],
       note: "The dot after ೆ is the nasal sound ṅ, as in the middle of the word."
@@ -100,7 +107,7 @@
     card.className = "lesson";
 
     const h = document.createElement("p");
-    h.textContent = "Lesson " + L.n + " of 6";
+    h.textContent = "Lesson " + L.n + " of 5";
     card.appendChild(h);
 
     const img = document.createElement("img");
