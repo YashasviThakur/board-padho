@@ -1,0 +1,13 @@
+{
+  "name": "board-padho",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node test/first-test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": true
+}
