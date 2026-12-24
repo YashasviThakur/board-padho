@@ -58,6 +58,35 @@
     }
   ];
 
+  // A Saaras check: record 4 seconds, send to /api/hear, compare with the word.
+  async function sayWord(L, button, out) {
+    const norm = (s) => s.normalize("NFC").replace(/[।?\s]/g, "");
+    button.disabled = true;
+    out.textContent = "Listening for 4 seconds...";
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const rec = new MediaRecorder(stream);
+      const parts = [];
+      rec.ondataavailable = (e) => parts.push(e.data);
+      const stopped = new Promise((r) => (rec.onstop = r));
+      rec.start();
+      await new Promise((r) => setTimeout(r, 4000));
+      rec.stop();
+      await stopped;
+      stream.getTracks().forEach((t) => t.stop());
+      const blob = new Blob(parts, { type: rec.mimeType });
+      const res = await fetch("/api/hear", { method: "POST", headers: { "Content-Type": blob.type }, body: blob });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      const same = norm(data.transcript) === norm(L.word);
+      out.textContent = "Heard: " + data.transcript + (same ? "   Match." : "   Not the word. Try again.");
+    } catch (e) {
+      out.textContent = "Could not check: " + e.message;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   const root = document.getElementById("lessons");
   for (const L of LESSONS) {
     const card = document.createElement("section");
@@ -104,6 +133,16 @@
     }
     card.appendChild(tiles);
     card.appendChild(hint);
+
+    const say = document.createElement("button");
+    say.type = "button";
+    say.textContent = "Say the word";
+    const sayOut = document.createElement("div");
+    sayOut.className = "hint";
+    sayOut.setAttribute("aria-live", "polite");
+    say.addEventListener("click", () => sayWord(L, say, sayOut));
+    card.appendChild(say);
+    card.appendChild(sayOut);
 
     const note = document.createElement("p");
     note.className = "note";
