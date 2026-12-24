@@ -51,12 +51,12 @@ export async function sayWord(text) {
 }
 
 // Saaras v4: transcribe a recording, return the transcript.
-export async function hearWord(bytes, name) {
+export async function hearWord(bytes, name, lang = "hi-IN") {
   const form = new FormData();
   form.append("file", new Blob([bytes]), name);
   form.append("model", "saaras:v4");
   form.append("mode", "verbatim");
-  form.append("language_code", "hi-IN");
+  form.append("language_code", lang);
   const { transcript } = await (await call("/speech-to-text", { method: "POST", body: form })).json();
   return transcript;
 }
