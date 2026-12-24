@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board Padho</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; color: #1d1d1f; background: #fafafa; }
+  h1 { font-size: 26px; margin: 8px 0 16px; }
+  .notice { background: #fff4cc; border: 1px solid #e0b400; padding: 10px 12px; border-radius: 8px; margin-bottom: 20px; }
+  .lesson { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .lesson img { width: 100%; max-height: 260px; object-fit: contain; background: #eee; border-radius: 8px; }
+  .word { font-size: 48px; margin: 12px 0 4px; font-family: "Nirmala UI", "Noto Sans Kannada", sans-serif; }
+  .meaning { color: #555; margin: 0 0 12px; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .tile { font-size: 32px; padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; background: #fff; cursor: pointer; font-family: "Nirmala UI", "Noto Sans Kannada", sans-serif; }
+  .tile.sign { background: #eef5ff; }
+  .tile:focus { outline: 2px solid #3366cc; }
+  .hint { min-height: 1.4em; color: #333; }
+  .note { font-size: 14px; color: #555; margin-top: 12px; }
+  footer { font-size: 13px; color: #555; margin-top: 32px; border-top: 1px solid #ddd; padding-top: 12px; }
+  footer a { color: #3366cc; }
+</style>
+</head>
+<body>
+<h1>Board Padho</h1>
+<div class="notice">No Kannada reader has checked these words yet. The words were read off the photos and checked by a script.</div>
+<main id="lessons"></main>
+<footer>
+  <p>Photos (Wikimedia Commons):
+    <a href="https://commons.wikimedia.org/wiki/File:Sri_Krishna_Bakery_in_Mysuru,_July_2013.jpg">Sri Krishna Bakery, Mysuru</a> by Sunnya343, CC BY-SA 4.0;
+    <a href="https://commons.wikimedia.org/wiki/File:Bangalore_pharmacy.jpg">Bangalore pharmacy</a> by JzG, CC BY-SA 4.0;
+    <a href="https://commons.wikimedia.org/wiki/File:Bengaluru,_sign_to_the_city.jpg">Bengaluru, sign to the city</a> by Frederick Noronha, CC BY-SA 2.0.
+  </p>
+  <p>Audio: Bulbul v4 Flash, speaker hamsa_kn_narration.</p>
+</footer>
+<script>
+  // Each letter: [Kannada, Devanagari hint, Roman hint, is a sign?]
+  // Words are stored exactly as the board spells them.
+  const LESSONS = [
+    {
+      n: 1, word: "ಬೇಕರಿ", meaning: "bakery",
+      img: "photos/crops/lesson1-bakery.jpg", audio: "audio/lesson1.wav",
+      letters: [["ಬ", "ब", "ba"], ["ೇ", "े", "ē (sign)", true], ["ಕ", "क", "ka"], ["ರ", "र", "ra"], ["ಿ", "ि", "i (sign)", true]],
+      note: "ೇ is a sign that gives the letter before it a long e sound."
+    },
+    {
+      n: 5, word: "ಮೆಡಿಕಲ್ಸ್", meaning: "medicals (a medical shop)",
+      img: "photos/crops/lesson5-medicals.jpg", audio: "audio/lesson5.wav",
+      letters: [["ಮ", "म", "ma"], ["ೆ", "ॅ", "e (sign)", true], ["ಡ", "ड", "ḍa"], ["ಿ", "ि", "i (sign)", true], ["ಕ", "क", "ka"], ["ಲ", "ल", "la"], ["್", "्", "no vowel", true], ["ಸ", "स", "sa"], ["್", "्", "no vowel", true]],
+      note: "The ಸ at the end is written small, underneath the ಲ."
+    },
+    {
+      n: 6, word: "ಬೆಂಗಳೂರು", meaning: "Bengaluru",
+      img: "photos/crops/lesson6-bengaluru.jpg", audio: "audio/lesson6.wav",
+      letters: [["ಬ", "ब", "ba"], ["ೆ", "ॅ", "e (sign)", true], ["ಂ", "ं", "ṅ (nasal dot)", true], ["ಗ", "ग", "ga"], ["ಳ", "ळ", "ḷa"], ["ೂ", "ू", "ū (sign)", true], ["ರ", "र", "ra"], ["ು", "ु", "u (sign)", true]],
+      note: "The dot after ೆ is the nasal sound ṅ, as in the middle of the word."
+    }
+  ];
+
+  const root = document.getElementById("lessons");
+  for (const L of LESSONS) {
+    const card = document.createElement("section");
+    card.className = "lesson";
+
+    const h = document.createElement("p");
+    h.textContent = "Lesson " + L.n + " of 6";
+    card.appendChild(h);
+
+    const img = document.createElement("img");
+    img.src = L.img;
+    img.alt = "Sign photo for " + L.meaning;
+    card.appendChild(img);
+
+    const word = document.createElement("div");
+    word.className = "word";
+    word.textContent = L.word;
+    card.appendChild(word);
+
+    const meaning = document.createElement("p");
+    meaning.className = "meaning";
+    meaning.textContent = "Meaning: " + L.meaning;
+    card.appendChild(meaning);
+
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.src = L.audio;
+    card.appendChild(audio);
+
+    const tiles = document.createElement("div");
+    tiles.className = "tiles";
+    const hint = document.createElement("div");
+    hint.className = "hint";
+    hint.setAttribute("aria-live", "polite");
+    for (const [kn, deva, roman, isSign] of L.letters) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "tile" + (isSign ? " sign" : "");
+      b.textContent = kn;
+      b.addEventListener("click", () => {
+        hint.textContent = kn + "   Devanagari: " + deva + "   Roman: " + roman;
+      });
+      tiles.appendChild(b);
+    }
+    card.appendChild(tiles);
+    card.appendChild(hint);
+
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent = L.note;
+    card.appendChild(note);
+
+    root.appendChild(card);
+  }
+</script>
+</body>
+</html>
