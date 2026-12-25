@@ -36,7 +36,9 @@
   </p>
   <p>Audio: Bulbul v4 Flash, speaker hamsa_kn_narration.</p>
 </footer>
-<script>
+<script type="module">
+  import { orderLessons, readMissed, recordResult } from "./missed.js";
+
   // Each letter: [Kannada, Devanagari hint, Roman hint, is a sign?]
   // Words are stored exactly as the board spells them.
   const LESSONS = [
@@ -102,7 +104,15 @@
   }
 
   const root = document.getElementById("lessons");
-  for (const L of LESSONS) {
+  const missed = readMissed(localStorage);
+  const back = LESSONS.filter((l) => missed.includes(l.word));
+  if (back.length) {
+    const p = document.createElement("p");
+    p.className = "notice";
+    p.textContent = "Start with the words you did not say right last time: " + back.map((l) => l.word).join(", ") + ".";
+    root.appendChild(p);
+  }
+  for (const L of orderLessons(LESSONS, missed)) {
     const card = document.createElement("section");
     card.className = "lesson";
 
@@ -154,7 +164,11 @@
     const sayOut = document.createElement("div");
     sayOut.className = "hint";
     sayOut.setAttribute("aria-live", "polite");
-    say.addEventListener("click", () => sayWord(say, sayOut, (t) => "Heard: " + t + (norm(t) === norm(L.word) ? "   Match." : "   Not the word. Please say it again.")));
+    say.addEventListener("click", () => sayWord(say, sayOut, (t) => {
+      const ok = norm(t) === norm(L.word);
+      recordResult(localStorage, L.word, ok);
+      return "Heard: " + t + (ok ? "   Match." : "   Not the word. Please say it again.");
+    }));
     card.appendChild(say);
     card.appendChild(sayOut);
 
