@@ -154,7 +154,7 @@
     const sayOut = document.createElement("div");
     sayOut.className = "hint";
     sayOut.setAttribute("aria-live", "polite");
-    say.addEventListener("click", () => sayWord(say, sayOut, (t) => "Heard: " + t + (norm(t) === norm(L.word) ? "   Match." : "   Not the word. Try again.")));
+    say.addEventListener("click", () => sayWord(say, sayOut, (t) => "Heard: " + t + (norm(t) === norm(L.word) ? "   Match." : "   Not the word. Please say it again.")));
     card.appendChild(say);
     card.appendChild(sayOut);
 
